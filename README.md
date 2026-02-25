@@ -50,8 +50,8 @@ ff-frontend-task/
 
 1. Clone the repository:
    ```bash
-   git clone <your-repo-url>
-   cd ff-frontend-task
+   git clone https://github.com/go-isele/FF-Frontend-Submission
+   cd FF-Frontend-Submission
    ```
 
 2. Open `index.html` in any modern browser:
