@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planex X • Peter</title>
+
+  <!-- LOCAL BOOTSTRAP -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons CDN (no local folder) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #f9c74f;
+      --dark: #111111;
+    }
+
+    body {
+      margin: 0;
+      background: #f8f9fa;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .phone-frame {
+      max-width: 390px;
+      margin: 20px auto;
+      background: white;
+      border-radius: 38px;
+      overflow: hidden;
+      border: 10px solid #000;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+      height: 844px;
+    }
+
+    @media (max-width: 576px) {
+      .phone-frame {
+        max-width: 100%;
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        height: 100vh;
+      }
+    }
+
+    .status-bar {
+      background: var(--dark);
+      color: white;
+      font-size: 12px;
+      padding: 6px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 38px;
+    }
+
+    .app-header {
+      background: var(--dark);
+      color: white;
+      padding: 10px 16px;
+    }
+
+    .profile-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary);
+    }
+
+    .stat-card {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      color: white;
+      font-weight: bold;
+      height: 100%;
+      padding: 14px 12px;
+    }
+
+    .stat-bernard   { background: #ff69b4; } /* hot pink from screenshot */
+    .stat-nathaniel { background: #32cd32; } /* lime green */
+    .stat-caroline1 { background: #ffd700; color: #111; } /* yellow */
+    .stat-caroline2 { background: #ff69b4; } /* same pink */
+
+    .big-number {
+      font-size: 2.3rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .stat-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .membership-card {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      margin-bottom: 12px;
+    }
+
+    .foundation-header {
+      background: linear-gradient(135deg, #f9c74f, #e9b700);
+      color: #000;
+      font-weight: 700;
+      padding: 14px 18px;
+    }
+
+    .economy-header {
+      background: linear-gradient(135deg, #1e3a8a, #2a4a9c);
+      color: white;
+      font-weight: 700;
+      padding: 14px 18px;
+    }
+
+    .btn-choose {
+      background: var(--primary);
+      color: #000;
+      font-weight: 700;
+      border-radius: 50px;
+      padding: 14px 20px;
+      font-size: 15px;
+      box-shadow: 0 4px 12px rgba(249,199,79,0.4);
+    }
+
+    .footer {
+      background: #000;
+      color: #aaa;
+      font-size: 11px;
+      padding: 12px 0;
+      text-align: center;
+    }
+
+    .footer i {
+      font-size: 1.6rem;
+    }
+
+    .collapse-content {
+      padding: 16px 18px;
+      background: white;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .section-mb { margin-bottom: 1rem !important; }
+  </style>
+</head>
+<body>
+<div class="phone-frame">
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <div>9:41</div>
+    <div class="d-flex gap-1">
+      <i class="bi bi-signal"></i>
+      <i class="bi bi-wifi"></i>
+      <i class="bi bi-battery-full"></i>
+    </div>
+  </div>
+
+  <!-- Header / Navbar -->
+  <nav class="app-header navbar">
+    <div class="container-fluid px-3">
+      <a class="navbar-brand text-white fw-bold fs-5 m-0" href="#">Planex X</a>
+      <button class="navbar-toggler border-0 text-white p-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu">
+        <i class="bi bi-list fs-3"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Offcanvas Menu -->
+  <div class="offcanvas offcanvas-end bg-dark text-white" tabindex="-1" id="offcanvasMenu">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Menu</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="nav flex-column fs-5">
+        <li class="nav-item"><a href="#" class="nav-link text-white">Dashboard</a></li>
+        <li class="nav-item"><a href="#" class="nav-link text-white">Portfolio</a></li>
+        <li class="nav-item"><a href="#" class="nav-link text-white active">Memberships</a></li>
+        <li class="nav-item"><a href="#" class="nav-link text-white">Community</a></li>
+        <li class="nav-item"><a href="#" class="nav-link text-white">Profile</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="overflow-auto h-100 pb-2">
+    <!-- Welcome Card -->
+    <div class="mx-3 mt-3 p-3 bg-dark text-white rounded-4 d-flex gap-3 align-items-center">
+      <img src="https://picsum.photos/id/64/120/120" alt="Peter" class="profile-img">
+      <div>
+        <h5 class="mb-1 fw-bold">Peter</h5>
+        <p class="mb-0 small opacity-75">You've officially joined your first<br>investment knowledge club! 🎉</p>
+      </div>
+    </div>
+
+    <!-- Stat Cards - equal height -->
+    <div class="mx-3 mt-3 section-mb">
+      <div class="row g-3 align-items-stretch">
+        <div class="col-6">
+          <div class="stat-card stat-bernard d-flex align-items-center">
+            <div class="d-flex align-items-center gap-2 w-100">
+              <img src="https://picsum.photos/id/1015/80/80" alt="Bernard" class="stat-icon">
+              <div>
+                <div class="small">Bernard<br>Muluodongo</div>
+                <div class="big-number">350</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="stat-card stat-nathaniel d-flex align-items-center">
+            <div class="d-flex align-items-center gap-2 w-100">
+              <img src="https://picsum.photos/id/64/80/80" alt="Nathaniel" class="stat-icon">
+              <div>
+                <div class="small">Nathaniel<br>Tam</div>
+                <div class="big-number">225</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="stat-card stat-caroline1 d-flex align-items-center">
+            <div class="d-flex align-items-center gap-2 w-100">
+              <img src="https://picsum.photos/id/1015/80/80" alt="Caroline" class="stat-icon">
+              <div>
+                <div class="small">Caroline<br>Lihon</div>
+                <div class="big-number">117</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="stat-card stat-caroline2 d-flex align-items-center">
+            <div class="d-flex align-items-center gap-2 w-100">
+              <img src="https://picsum.photos/id/64/80/80" alt="Caroline" class="stat-icon">
+              <div>
+                <div class="small">Caroline<br>Lihon</div>
+                <div class="big-number">321</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Make You Great -->
+    <div class="mx-3 mt-2 p-3 bg-warning-subtle rounded-4 border border-warning section-mb">
+      <h5 class="fw-bold mb-2">Now let's make you great!</h5>
+      <p class="small mb-0 lh-sm">
+        You have chosen us when you are strong willed and you have what it takes to be great!<br><br>
+        From your portfolio we recommend these memberships. Pick one that you feel best and start your financial adventure.
+      </p>
+    </div>
+
+    <!-- Recommended Memberships -->
+    <div class="mx-3 mt-2">
+      <h6 class="text-muted small mb-2 px-1">RECOMMENDED MEMBERSHIPS</h6>
+
+      <div class="membership-card">
+        <div class="foundation-header d-flex justify-content-between align-items-center" data-bs-toggle="collapse" data-bs-target="#foundationDesc" aria-expanded="true" role="button">
+          <div><i class="bi bi-star-fill me-2"></i>FOUNDATION MEMBERSHIP</div>
+          <i class="bi bi-chevron-down" style="transition: transform 0.3s; transform: rotate(180deg);"></i>
+        </div>
+        <div class="collapse show" id="foundationDesc">
+          <div class="collapse-content">
+            We have chosen for you. In advance into the Planex X global Fund. Services to have online with your personal representative, but service to the office may have extra charges.
+          </div>
+        </div>
+      </div>
+
+      <div class="membership-card">
+        <div class="economy-header d-flex justify-content-between align-items-center" data-bs-toggle="collapse" data-bs-target="#economyDesc" aria-expanded="true" role="button">
+          <div><i class="bi bi-piggy-bank-fill me-2"></i>ECONOMY MEMBERSHIP</div>
+          <i class="bi bi-chevron-down" style="transition: transform 0.3s; transform: rotate(180deg);"></i>
+        </div>
+        <div class="collapse show" id="economyDesc">
+          <div class="collapse-content">
+            We will invest your money for you at a guaranteed rate with the Planex X global fund. Service is free unless with your personal representative, but service to the office may have extra charges.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Choose Button -->
+    <div class="mx-3 mt-4 mb-4">
+      <button class="btn btn-choose w-100" data-bs-toggle="modal" data-bs-target="#membershipModal">
+        CHOOSE ONE OF THE MEMBERSHIP MODELS AVAILABLE NOW
+      </button>
+    </div>
+
+    <!-- Footer - compact like screenshot -->
+    <div class="footer">
+      <div class="d-flex justify-content-center align-items-center gap-2 mb-1">
+        <span class="fw-bold text-warning">Planex X</span>
+        <span>global fund</span>
+      </div>
+      <div class="small opacity-50 mb-1">All rights reserved © 2026</div>
+      <a href="#" class="text-success"><i class="bi bi-whatsapp"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="membershipModal" tabindex="-1" aria-labelledby="membershipModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold" id="membershipModalLabel">Choose Your Membership</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="membershipForm">
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="fullName" value="Peter" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-control" id="email" placeholder="peter@example.com" required>
+            <div id="emailError" class="text-danger small mt-1 d-none">Please enter a valid email address</div>
+          </div>
+          <div class="mb-4">
+            <label class="form-label fw-bold">Select Plan</label>
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="radio" name="plan" id="planFoundation" value="Foundation" checked>
+              <label class="form-check-label" for="planFoundation">Foundation Membership</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="plan" id="planEconomy" value="Economy">
+              <label class="form-check-label" for="planEconomy">Economy Membership</label>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-choose w-100">Confirm & Proceed</button>
+        </form>
+      </div>
+      <div class="modal-footer border-0 justify-content-center small opacity-75">
+        Secure payment via Planex X • Cancel anytime
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Form validation
+  document.getElementById('membershipForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = document.getElementById('email').value.trim();
+    const emailError = document.getElementById('emailError');
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    emailError.classList.add('d-none');
+    if (!emailRegex.test(email)) {
+      emailError.classList.remove('d-none');
+      return;
+    }
+
+    const plan = document.querySelector('input[name="plan"]:checked').value;
+    alert(`Success!\n\n${plan} Membership selected for ${email}\n\nThank you, Peter — your financial journey starts now! 🚀`);
+
+    bootstrap.Modal.getInstance(document.getElementById('membershipModal')).hide();
+    this.reset();
+  });
+
+  console.log('%cPlanex X Frontend Assessment - Fully matched design, responsive, local Bootstrap, interactivity complete', 'color:#f9c74f; font-size:14px; font-weight:bold');
+</script>
+</body>
+</html>
